@@ -1311,3 +1311,332 @@ input:checked + .slider::before {
     padding: 25px;
   }
 }
+
+/* ================= RESPONSIVE ENHANCEMENTS ================= */
+
+/* --- Login Page Responsiveness --- */
+@media (max-width: 1024px) {
+  .layout-container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 0;
+    text-align: center;
+    width: 90%;
+  }
+
+  .panel-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brand-name {
+    font-size: 3.5rem;
+  }
+
+  .description {
+    margin: 0 auto 30px;
+  }
+
+  .feature-item {
+    justify-content: center;
+  }
+
+  .auth-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 2.5rem;
+  }
+  .brand-tagline {
+    font-size: 1.4rem;
+  }
+  .viewport {
+    overflow-y: auto;
+    padding: 20px 0;
+  }
+}
+
+/* --- Dashboard Responsiveness --- */
+
+/* Mobile Toggle Button */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: var(--cyan);
+  color: #0f172a;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(34, 211, 238, 0.4);
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 999;
+    transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 0 30px 30px 0;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .main-content {
+    border-radius: 0;
+    padding: 80px 20px 40px;
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 998;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .system-status {
+    width: fit-content;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Live Translation & Components Responsiveness --- */
+@media (max-width: 600px) {
+  .live-card {
+    padding: 20px;
+  }
+
+  .language-wrapper {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ================= RESPONSIVE ENHANCEMENTS ================= */
+
+/* --- Login Page Responsiveness --- */
+@media (max-width: 1024px) {
+  .layout-container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 0;
+    text-align: center;
+    width: 90%;
+  }
+
+  .panel-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brand-name {
+    font-size: 3.5rem;
+  }
+
+  .description {
+    margin: 0 auto 30px;
+  }
+
+  .feature-item {
+    justify-content: center;
+  }
+
+  .auth-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 2.5rem;
+  }
+  .brand-tagline {
+    font-size: 1.4rem;
+  }
+  .viewport {
+    overflow-y: auto;
+    padding: 20px 0;
+  }
+}
+
+/* --- Dashboard Responsiveness --- */
+
+/* Mobile Toggle Button */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: var(--cyan);
+  color: #0f172a;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(34, 211, 238, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 999;
+    transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 0 30px 30px 0;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .main-content {
+    border-radius: 0;
+    padding: 80px 20px 40px;
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 998;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .system-status {
+    width: fit-content;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Live Translation & Components Responsiveness --- */
+@media (max-width: 600px) {
+  .live-card {
+    padding: 20px;
+  }
+
+  .language-wrapper {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .message-box {
+    flex: 1 1 100%;
+  }
+
+  .logs-header, .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .system-status {
+    align-self: flex-start;
+  }
+
+  .settings-container {
+    padding: 15px;
+  }
+
+  .settings-card {
+    padding: 20px;
+  }
+}
+
+/* Levitate Animation for Login Logo */
+.levitate {
+  animation: levitate 3s ease-in-out infinite;
+}
+
+@keyframes levitate {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.mobile-logo-box {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobile-logo-box {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 10px #22d3eeaa;
+    margin-right: 12px;
+  }
+
+  .title-section {
+    display: flex;
+    align-items: center;
+  }
+}

@@ -12,6 +12,7 @@ import Settings from "./Settings";
 const Dashboard = ({ setIsAuthenticated }) => {
   const [activeMenu, setActiveMenu] = useState("Dashboard");
   const [stats, setStats] = useState({ trans: 0, users: 0, acc: 0 });
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -32,56 +33,74 @@ const Dashboard = ({ setIsAuthenticated }) => {
   ];
 
   return (
-    <div className="dash-container">
+    <div className={`dash-container ${isSidebarOpen ? "sidebar-open" : ""}`}>
       
-      {/* Sidebar */}
-<aside className="sidebar">
-  {/* Sidebar header / logo */}
-  <div className="sidebar-header">
-    <div className="logo-box animated-glow">🎤</div>
-    <div className="logo-text fade-slide-in">
-      <h3>TalkMate</h3>
-      <p>AI Translation</p>
-    </div>
-  </div>
-
-  {/* Navigation menu */}
-  <nav className="nav-menu">
-    {menuItems.map((item) => (
-      <div 
-        key={item.label}
-        className={`nav-item ${activeMenu === item.label ? "active" : ""}`}
-        onClick={() => setActiveMenu(item.label)}
+      {/* Mobile Menu Toggle */}
+      <button 
+        className="mobile-toggle" 
+        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       >
-        {item.icon} <span>{item.label}</span>
-        {activeMenu === item.label && (
-          <FaChevronRight className="active-chevron" />
-        )}
-      </div>
-    ))}
-  </nav>
+        {isSidebarOpen ? "✕" : "☰"}
+      </button>
 
-  {/* Footer */}
-  <div className="sidebar-footer">
-    {/* You can add extra items here */}
-    <div 
-      className="nav-item logout"
-      onClick={() => setIsAuthenticated(false)}
-    >
-      <FaSignOutAlt /> <span>Logout</span>
-    </div>
-  </div>
-</aside>    
+      {/* Sidebar */}
+      <aside className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
+        {/* Sidebar header / logo */}
+        <div className="sidebar-header">
+          <div className="logo-box animated-glow">🎤</div>
+          <div className="logo-text fade-slide-in">
+            <h3>TalkMate</h3>
+            <p>AI Translation</p>
+          </div>
+        </div>
+
+        {/* Navigation menu */}
+        <nav className="nav-menu">
+          {menuItems.map((item) => (
+            <div 
+              key={item.label}
+              className={`nav-item ${activeMenu === item.label ? "active" : ""}`}
+              onClick={() => {
+                setActiveMenu(item.label);
+                setIsSidebarOpen(false); // Close sidebar on selection (mobile)
+              }}
+            >
+              {item.icon} <span>{item.label}</span>
+              {activeMenu === item.label && (
+                <FaChevronRight className="active-chevron" />
+              )}
+            </div>
+          ))}
+        </nav>
+
+        {/* Footer */}
+        <div className="sidebar-footer">
+          <div 
+            className="nav-item logout"
+            onClick={() => setIsAuthenticated(false)}
+          >
+            <FaSignOutAlt /> <span>Logout</span>
+          </div>
+        </div>
+      </aside>    
+
       {/* Main Content */}
       <main className="main-content">
+        {/* Mobile Overlay */}
+        {isSidebarOpen && (
+          <div 
+            className="mobile-overlay" 
+            onClick={() => setIsSidebarOpen(false)}
+          ></div>
+        )}
 
         {/* ================= Dashboard Page ================= */}
         {activeMenu === "Dashboard" && (
           <>
             <header className="top-bar">
               <div className="title-section">
+                <div className="mobile-logo-box">🎤</div>
                 <h1>Dashboard</h1>
-                <p></p>
               </div>
               <div className="system-status">System Online</div>
             </header>
@@ -127,18 +146,17 @@ const Dashboard = ({ setIsAuthenticated }) => {
                   <FaChevronRight className="arrow" />
                 </button>
 
-                
-            <button 
-            className="action-row secondary-action"
-            onClick={() => setActiveMenu("Conversation Logs")}
-            >
-            <div className="action-left">
-                <FaList className="action-icon" />
-                <span>View Translation Logs</span>
-            </div>
-            <FaChevronRight className="arrow" />
-            </button>
-            </div>
+                <button 
+                  className="action-row secondary-action"
+                  onClick={() => setActiveMenu("Conversation Logs")}
+                >
+                  <div className="action-left">
+                      <FaList className="action-icon" />
+                      <span>View Translation Logs</span>
+                  </div>
+                  <FaChevronRight className="arrow" />
+                </button>
+              </div>
 
               <div className="activity-panel">
                 <h3>🕒 Recent Activity</h3>
@@ -167,13 +185,13 @@ const Dashboard = ({ setIsAuthenticated }) => {
         )}
 
         {/* ================= Conversation Logs Page ================= */}
-      {activeMenu === "Conversation Logs" && (
-       <Conversations />
-)}
+        {activeMenu === "Conversation Logs" && (
+          <Conversations />
+        )}
 
-{activeMenu === "Settings" && (
-  <Settings />
-)}
+        {activeMenu === "Settings" && (
+          <Settings />
+        )}
 
       </main>
     </div>
